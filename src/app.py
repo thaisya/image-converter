@@ -55,6 +55,7 @@ class App:
 
         # State
         self.input_file: Optional[Tuple[str, Optional[str], str]] = None
+        self.current_snack_bar: Optional[ft.SnackBar] = None
 
         # UI Components Initialization
         self.selected_file_text = ft.Text(
@@ -288,15 +289,27 @@ class App:
             self.selected_file_text.update()
             self.txt_from.update()
 
+    def show_snackbar(self, message: str, bgcolor: str = None) -> None:
+        """
+        Displays a snackbar with the given message, replacing any existing one.
+        """
+        if self.current_snack_bar in self.page.overlay:
+            self.page.overlay.remove(self.current_snack_bar)
+
+        self.current_snack_bar = ft.SnackBar(
+            content=ft.Text(message),
+            bgcolor=bgcolor
+        )
+        self.page.overlay.append(self.current_snack_bar)
+        self.current_snack_bar.open = True
+        self.page.update()
+
     def on_convert(self, e: ft.ControlEvent) -> None:
         """
         Initiates the conversion process.
         """
         if not self.input_file:
-            snack_bar = ft.SnackBar(content=ft.Text("Please select a file first!"))
-            self.page.overlay.append(snack_bar)
-            snack_bar.open = True
-            self.page.update()
+            self.show_snackbar("Please select a file first!")
             return
         
         target_format = self.dd.value
@@ -319,22 +332,10 @@ class App:
                 img = convert(name, ext, path)
                 img.save(e.path)
                 
-                snack_bar = ft.SnackBar(
-                    content=ft.Text(f"Success! Saved to {e.path}"),
-                    bgcolor="green"
-                )
-                self.page.overlay.append(snack_bar)
-                snack_bar.open = True
-                self.page.update()
+                self.show_snackbar(f"Success! Saved to {e.path}", bgcolor="green")
 
             except Exception as ex:
-                snack_bar = ft.SnackBar(
-                    content=ft.Text(f"Error: {ex}"),
-                    bgcolor="red"
-                )
-                self.page.overlay.append(snack_bar)
-                snack_bar.open = True
-                self.page.update()
+                self.show_snackbar(f"Error: {ex}", bgcolor="red")
 
     def get_options(self) -> List[ft.DropdownOption]:
         """
