@@ -163,10 +163,7 @@ class App:
         self.dd.value = "PNG"
         self.txt_to.value = "TO: PNG"
         
-        self.selected_file_text.update()
-        self.txt_from.update()
-        self.dd.update()
-        self.txt_to.update()
+        self.page.update()
 
     def theme_switch(self, e: ft.ControlEvent) -> None:
         """
