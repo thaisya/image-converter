@@ -33,10 +33,11 @@ def convert(name: str, ext: str, path: str) -> Image.Image:
     Returns:
         Image.Image: The PIL Image object.
     """
-    img = Image.open(path)
-    if ext and ext.lower() in ["jpg", "jpeg"]:
-        img = img.convert("RGB")
-    return img
+    with Image.open(path) as img:
+        img.load()
+        if ext and ext.lower() in ["jpg", "jpeg"]:
+            return img.convert("RGB")
+        return img
 
 def resource_path(*parts: str) -> str:
     """
