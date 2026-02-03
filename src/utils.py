@@ -34,7 +34,7 @@ def convert(name: str, ext: str, path: str) -> Image.Image:
         Image.Image: The PIL Image object.
     """
     img = Image.open(path)
-    if ext and ext.lower() in ["jpg", "jpeg"]:
+    if ext and ext.lower() in {"jpg", "jpeg"}:
         img = img.convert("RGB")
     return img
 
