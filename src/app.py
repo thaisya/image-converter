@@ -48,10 +48,10 @@ class App:
         self.shadow_color: str = ft.Colors.with_opacity(0.1, ft.Colors.BLACK)
         
         # Supported Formats
-        self.to_formats: List[str] = [
+        self.to_formats: Tuple[str, ...] = (
             "PNG", "JPEG", "JPG", "BMP", "GIF", "TIFF", "ICO", "ICNS", "WEBP", "PPM",
             "PGM", "PBM", "PNM", "TGA", "DDS", "PCX", "IM", "MPO", "PFM", "SGI", "PDF",
-        ]
+        )
 
         # State
         self.input_file: Optional[Tuple[str, Optional[str], str]] = None
